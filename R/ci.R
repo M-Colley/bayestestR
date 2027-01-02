@@ -232,7 +232,7 @@ ci <- function(x, ...) {
   }
   # a curve needs a value at every position, so incomplete draws are dropped
   draws <- draws[stats::complete.cases(draws), , drop = FALSE]
-  if (!nrow(draws)) {
+  if (nrow(draws) == 0L) {
     insight::format_error(
       "`method = \"curve\"` requires at least one draw without missing values."
     )

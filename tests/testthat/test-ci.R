@@ -94,7 +94,7 @@ test_that("ci, method curve", {
 
   curve <- ci(draws, ci = c(0.5, 0.9), method = "curve")
   pointwise <- ci(draws, ci = c(0.5, 0.9), method = "eti")
-  expect_identical(dim(curve), dim(pointwise))
+  expect_shape(curve, dim = dim(pointwise))
   expect_identical(curve$Parameter, pointwise$Parameter)
   expect_true(all(curve$CI_low <= curve$CI_high))
   # the joint band is wider than the pointwise intervals on average
